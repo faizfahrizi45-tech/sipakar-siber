@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Login Pengguna{% endblock %}
+
+{% block content %}
+<div class="row align-items-center justify-content-center py-5 auth-wrapper">
+    <div class="col-lg-5 col-md-7">
+        <div class="card shadow-lg border-0 auth-card">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <div class="auth-icon mb-3">
+                        <span class="material-symbols-rounded">shield_person</span>
+                    </div>
+                    <h3 class="fw-bold mb-1">Masuk ke Sistem</h3>
+                    <p class="text-muted small mb-0">Akses analisis risiko dengan akun terdaftar</p>
+                </div>
+
+                {% if error %}
+                    <div class="alert alert-danger py-2">{{ error }}</div>
+                {% endif %}
+
+                <div class="alert alert-info py-2 mb-4 small">
+                    Gunakan kredensial default: <strong>admin / admin123</strong>
+                </div>
+
+                <form method="POST" novalidate>
+                    <input type="hidden" name="next" value="{{ next_page or '' }}">
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-semibold">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light">
+                                <i class="bi bi-person-badge"></i>
+                            </span>
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="username"
+                                name="username"
+                                placeholder="Masukkan username"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label fw-semibold">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light">
+                                <i class="bi bi-shield-lock"></i>
+                            </span>
+                            <input
+                                type="password"
+                                class="form-control"
+                                id="password"
+                                name="password"
+                                placeholder="Masukkan password"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary w-100 py-2 mt-2">Login Sekarang</button>
+                </form>
+
+                <p class="text-center text-muted small mt-4 mb-0">
+                    SIPAKAR-SIBER • Akses terbatas untuk pengguna internal
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

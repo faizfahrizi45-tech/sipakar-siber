@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Analisis{% endblock %}
+
+{% block content %}
+<div class="row g-4 align-items-start">
+    <div class="col-lg-7">
+        <div class="glass-card p-4 p-lg-5 mb-4">
+            <p class="text-uppercase small fw-semibold text-primary mb-1">Langkah 1</p>
+            <h2 class="fw-bold mb-3">Masukkan Parameter Analisis</h2>
+            <p class="text-secondary mb-4">Pilih kombinasi ancaman, kerentanan, dampak, serta frekuensi untuk mendapatkan rekomendasi prioritas mitigasi.</p>
+
+            <form action="/proses" method="POST" class="row g-4">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Ancaman</label>
+                    <select name="ancaman" class="form-select form-control-lg">
+                        {% for a in ancaman_opts %}
+                        <option value="{{ a }}">{{ a|replace('_', ' ')|title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Kerentanan</label>
+                    <select name="kerentanan" class="form-select form-control-lg">
+                        {% for k in kerentanan_opts %}
+                        <option value="{{ k }}">{{ k|replace('_', ' ')|title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Dampak</label>
+                    <select name="dampak" class="form-select form-control-lg">
+                        {% for d in dampak_opts %}
+                        <option value="{{ d }}">{{ d|title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Frekuensi (per kejadian)</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light text-muted">/bulan</span>
+                        <input type="number" name="frekuensi" class="form-control form-control-lg" min="0" placeholder="cth. 12" required>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <button class="btn btn-primary btn-lg px-5 py-3 w-100">
+                        Proses Analisis
+                        <i class="bi bi-arrow-right-circle ms-2"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm result-tip mb-4">
+            <div class="card-body p-4">
+                <div class="icon-wrapper bg-primary-subtle text-primary mb-3">
+                    <i class="bi bi-lightning-charge"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Bagaimana sistem bekerja?</h5>
+                <p class="text-secondary small mb-0">
+                    Input Anda diterjemahkan menjadi kombinasi numerik untuk model Decision Tree,
+                    kemudian dibandingkan dengan rules manual yang disimpan admin.
+                    Jika ditemukan rule prioritas tinggi, rekomendasi akan otomatis disesuaikan.
+                </p>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h6 class="text-uppercase small fw-semibold text-muted mb-3">Tips pengisian</h6>
+                <ul class="list-unstyled small text-secondary mb-0">
+                    <li class="d-flex gap-3 mb-2">
+                        <span class="badge rounded-pill bg-primary-subtle text-primary">1</span>
+                        Pastikan frekuensi mencerminkan estimasi realistis berdasarkan catatan insiden.
+                    </li>
+                    <li class="d-flex gap-3 mb-2">
+                        <span class="badge rounded-pill bg-primary-subtle text-primary">2</span>
+                        Gunakan kombinasi ancaman dan kerentanan yang relevan untuk mendapatkan rekomendasi spesifik.
+                    </li>
+                    <li class="d-flex gap-3">
+                        <span class="badge rounded-pill bg-primary-subtle text-primary">3</span>
+                        Lakukan analisis ulang setelah mitigasi untuk menilai perubahan tingkat risiko.
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        {% if pre_tips %}
+        <div class="card border-0 shadow-sm mt-4">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="text-uppercase small fw-semibold text-muted mb-0">Rujukan Pakar</h6>
+                    <span class="badge bg-primary-subtle text-primary">NIST • ISO • ENISA</span>
+                </div>
+                <ul class="list-unstyled small text-secondary mb-0">
+                    {% for tip in pre_tips %}
+                    <li class="mb-3">
+                        <strong class="d-block text-dark">{{ tip.title }}</strong>
+                        <span>{{ tip.detail }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

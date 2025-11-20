@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Kelola Rules{% endblock %}
+
+{% block content %}
+<section class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <p class="text-uppercase small text-primary fw-semibold mb-1">Knowledge Base</p>
+        <h1 class="fw-bold mb-0">Kelola Rules Keputusan</h1>
+    </div>
+    <div>
+        <a href="/admin/rules/add" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-2"></i>Tambah Rule Baru
+        </a>
+    </div>
+</section>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-modern align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Ancaman</th>
+                        <th>Kerentanan</th>
+                        <th>Dampak</th>
+                        <th>Minimal Frekuensi</th>
+                        <th>Risiko</th>
+                        <th>Rekomendasi</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in rules %}
+                    <tr>
+                        <td class="fw-semibold">#{{ r.id }}</td>
+                        <td class="text-capitalize">{{ r.ancaman }}</td>
+                        <td class="text-capitalize">{{ r.kerentanan }}</td>
+                        <td>
+                            <span class="badge bg-secondary-subtle text-secondary text-uppercase">{{ r.dampak }}</span>
+                        </td>
+                        <td>{{ r.min_frekuensi }}</td>
+                        <td>
+                            <span class="badge {{ 'risk-badge-high' if r.risiko == 'Tinggi' else 'risk-badge-med' if r.risiko == 'Sedang' else 'risk-badge-low' }}">
+                                {{ r.risiko }}
+                            </span>
+                        </td>
+                        <td style="min-width: 220px;">{{ r.rekomendasi }}</td>
+                        <td class="text-end">
+                            <div class="btn-group btn-group-sm">
+                                <a href="/admin/rules/edit/{{ r.id }}" class="btn btn-outline-primary">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a href="/admin/rules/delete/{{ r.id }}" class="btn btn-outline-danger"
+                                   onclick="return confirm('Hapus rule ini?')">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

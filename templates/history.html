@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+{% block title %}Riwayat Analisis Risiko{% endblock %}
+
+{% block content %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<section class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <p class="text-uppercase small fw-semibold text-primary mb-1">Dashboard riwayat</p>
+        <h1 class="fw-bold mb-0">Analisis Risiko Tersimpan</h1>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="/history/export_excel" class="btn btn-outline-primary">
+            <i class="bi bi-download me-2"></i>Download Excel
+        </a>
+    </div>
+</section>
+
+<div class="row g-3 mb-4 align-items-stretch">
+    <div class="col-md-4">
+        <div class="stat-card bg-dark text-white border-0 shadow-sm h-100">
+            <p class="text-muted small mb-1">Total Riwayat</p>
+            <h2 class="fw-bold mb-0">{{ rows|length }}</h2>
+            <span class="badge bg-secondary-subtle text-secondary mt-2">Pencatatan lengkap</span>
+            <form action="{{ url_for('delete_history_week') }}" method="POST" class="mt-3">
+                <button class="btn btn-outline-light btn-sm w-100">
+                    Hapus Riwayat 7 Hari Terakhir
+                </button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card shadow-sm border-0 h-100">
+            <p class="text-muted small mb-1">Risiko Tinggi</p>
+            <h2 class="fw-bold text-danger mb-0">{{ high }}</h2>
+            <span class="badge bg-danger-subtle text-danger mt-2">Perlu perhatian cepat</span>
+            <form action="{{ url_for('delete_history_by_risk') }}" method="POST" class="mt-3">
+                <input type="hidden" name="risk_level" value="Tinggi">
+                <button class="btn btn-outline-danger btn-sm w-100">
+                    Hapus Semua Risiko Tinggi
+                </button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card shadow-sm border-0 h-100">
+            <p class="text-muted small mb-1">Risiko Sedang/Rendah</p>
+            <h2 class="fw-bold text-success mb-0">{{ med + low }}</h2>
+            <span class="badge bg-success-subtle text-success mt-2">Dalam pengendalian</span>
+            <div class="d-flex gap-2 mt-3">
+                <form action="{{ url_for('delete_history_by_risk') }}" method="POST" class="flex-grow-1">
+                    <input type="hidden" name="risk_level" value="Sedang">
+                    <button class="btn btn-outline-warning btn-sm w-100 text-warning">
+                        Hapus Ris. Sedang
+                    </button>
+                </form>
+                <form action="{{ url_for('delete_history_by_risk') }}" method="POST" class="flex-grow-1">
+                    <input type="hidden" name="risk_level" value="Rendah">
+                    <button class="btn btn-outline-success btn-sm w-100">
+                        Hapus Ris. Rendah
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Distribusi Tingkat Risiko</h5>
+                    <span class="badge bg-primary-subtle text-primary">Realtime</span>
+                </div>
+                <canvas id="riskChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Frekuensi Ancaman</h5>
+                    <span class="badge bg-primary-subtle text-primary">Top Issues</span>
+                </div>
+                <canvas id="ancamanChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-modern align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Ancaman & Kerentanan</th>
+                        <th>Dampak</th>
+                        <th>Frekuensi</th>
+                        <th>Model Prediksi</th>
+                        <th>Final Risk</th>
+                        <th>Rekomendasi</th>
+                        <th>Waktu</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in rows %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>
+                            <div class="fw-semibold text-capitalize">{{ row.ancaman }}</div>
+                            <small class="text-muted">{{ row.kerentanan }}</small>
+                        </td>
+                        <td><span class="badge bg-secondary-subtle text-secondary text-capitalize">{{ row.dampak }}</span></td>
+                        <td>{{ row.frekuensi }}</td>
+                        <td>{{ row.model_pred }}</td>
+                        <td>
+                            <span class="badge {{ 'risk-badge-high' if row.final_risk == 'Tinggi' else 'risk-badge-med' if row.final_risk == 'Sedang' else 'risk-badge-low' }}">
+                                {{ row.final_risk }}
+                            </span>
+                        </td>
+                        <td>{{ row.rekomendasi }}</td>
+                        <td>{{ row.waktu.strftime('%d-%m-%Y %H:%M:%S') }}</td>
+                        <td class="text-end">
+                            <form action="{{ url_for('delete_history', id=row.id) }}" method="POST" onsubmit="return confirm('Hapus riwayat ini?');">
+                                <button class="btn btn-icon text-danger" data-bs-toggle="tooltip" title="Hapus riwayat">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    const riskLabels = ['Tinggi', 'Sedang', 'Rendah'];
+    const riskData = JSON.parse('{{ [high, med, low] | tojson | safe }}');
+    const ancamanLabels = JSON.parse('{{ ancaman_labels | tojson | safe }}');
+    const ancamanCounts = JSON.parse('{{ ancaman_counts | tojson | safe }}');
+
+    const ctx1 = document.getElementById('riskChart');
+    new Chart(ctx1, {
+        type: 'bar',
+        data: {
+            labels: riskLabels,
+            datasets: [{
+                label: 'Jumlah',
+                backgroundColor: ['#dc3545', '#fd7e14', '#198754'],
+                data: riskData,
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+
+    const ctx2 = document.getElementById('ancamanChart');
+    new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+            labels: ancamanLabels,
+            datasets: [{
+                data: ancamanCounts,
+                backgroundColor: ['#0d6efd','#20c997','#ffc107','#6610f2','#fd7e14'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+</script>
+
+{% endblock %}

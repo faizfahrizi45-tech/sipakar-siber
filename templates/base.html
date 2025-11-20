@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{% block title %}SIPAKAR-SIBER{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght@300;400;500&display=swap">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="bg-light min-vh-100 d-flex flex-column">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-gradient shadow-sm">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <a class="navbar-brand fw-semibold brand-title" href="{{ url_for('home') }}">
+            <span class="brand-icon">
+                <i class="bi bi-shield-lock"></i>
+            </span>
+            <span class="brand-text">SIPAKAR-SIBER</span>
+        </a>
+        <div class="d-flex gap-4 align-items-center small nav-links">
+            <a class="nav-link nav-link-top" href="{{ url_for('home') }}">Beranda</a>
+            <a class="nav-link nav-link-top" href="{{ url_for('analisis') }}">Analisis</a>
+            <a class="nav-link nav-link-top" href="{{ url_for('history') }}">Riwayat</a>
+            <a class="nav-link nav-link-top" href="{{ url_for('admin_rules') }}">Rules</a>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            {% if session.get('user') %}
+                <span class="text-white small">
+                    👋 {{ session['user']['display'] }}
+                </span>
+                <a class="btn btn-outline-light btn-sm" href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a class="btn btn-light btn-sm" href="{{ url_for('login') }}">Login</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<main class="container my-4 flex-grow-1">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for cat, msg in messages %}
+                <div class="alert alert-{{ cat }} alert-dismissible fade show small" role="alert">
+                    {{ msg }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="text-center text-muted py-3 small">
+    © {{ current_year }} SIPAKAR-SIBER
+</footer>
+
+{% if request.endpoint != 'home' %}
+<a href="{{ url_for('home') }}" class="back-home-btn" title="Kembali ke Beranda">
+    <i class="bi bi-house-door-fill"></i>
+    <span>Beranda</span>
+</a>
+{% endif %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

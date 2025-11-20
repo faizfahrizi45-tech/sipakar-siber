@@ -1,0 +1,13 @@
+ancaman,kerentanan,dampak,frekuensi,risk
+phishing,firewall_on,low,1,Rendah
+malware,firewall_off,high,50,Tinggi
+sql_injection,port_open,high,30,Tinggi
+ddos,firewall_on,high,40,Tinggi
+phishing,port_open,low,5,Sedang
+malware,patch_outdated,medium,15,Sedang
+brute_force,weak_password,medium,20,Sedang
+phishing,encryption_weak,low,2,Rendah
+ransomware,unpatched_highpriv,high,60,Tinggi
+sql_injection,weak_validation,medium,25,Tinggi
+malware,firewall_off,medium,22,Tinggi
+phishing,users_untrained,medium,10,Sedang

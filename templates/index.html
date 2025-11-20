@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Beranda{% endblock %}
+
+{% block content %}
+<section class="hero bg-white rounded-4 p-4 p-md-5 shadow-sm mb-4">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <p class="badge bg-primary-subtle text-primary fw-semibold rounded-pill px-3 py-2 mb-3">
+                Terintegrasi • Decision Tree & Rules Engine
+            </p>
+            <h1 class="fw-bold mb-3">Sistem Pakar Analisis Risiko Keamanan Siber</h1>
+            <p class="text-secondary mb-4">
+                Identifikasi ancaman prioritas, gabungkan prediksi model dan basis pengetahuan,
+                serta unduh laporan untuk pengambilan keputusan yang lebih cepat.
+            </p>
+            <div class="d-flex gap-3 flex-wrap">
+                <a href="{{ url_for('analisis') }}" class="btn btn-primary px-4">
+                    Mulai Analisis
+                </a>
+                <a href="{{ url_for('history') }}" class="btn btn-outline-primary px-4">
+                    Lihat Riwayat
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-4 text-center mt-4 mt-lg-0">
+            <div class="hero-insight p-4 rounded-4">
+                <p class="text-uppercase small mb-1">Statistik Singkat</p>
+                <h2 class="display-6 fw-bold mb-0">{{ week_entries }}</h2>
+                <p class="text-white-50 mb-3">Analisis terakhir minggu ini</p>
+                <small class="text-white-50 d-block mb-2">Total seluruh riwayat: {{ total_entries }}</small>
+                <div class="progress" role="progressbar" aria-valuenow="{{ mitigate_percent }}" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar bg-success" data-progress-bar data-progress="{{ mitigate_percent }}">
+                        Tingkat Mitigasi {{ mitigate_percent }}%
+                    </div>
+                </div>
+                <small class="text-white-50 d-block mt-2">Risiko tinggi saat ini: {{ high_entries }}</small>
+                <form method="POST" action="{{ url_for('delete_history_week') }}" class="mt-4">
+                    <button class="btn btn-outline-light w-100 btn-sm">
+                        Mulai Ulang Data Mingguan
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow h-100">
+            <div class="card-body text-center p-4">
+                <div class="icon-wrapper bg-primary-subtle text-primary mb-3">
+                    <i class="bi bi-diagram-3"></i>
+                </div>
+                <h4 class="fw-bold mb-2">Mulai Analisis Risiko</h4>
+                <p class="text-secondary mb-4">Evaluasi ancaman, kerentanan, dampak, dan frekuensi insiden.</p>
+                <a href="{{ url_for('analisis') }}" class="btn btn-primary w-100">Mulai Analisis</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow h-100">
+            <div class="card-body text-center p-4">
+                <div class="icon-wrapper bg-success-subtle text-success mb-3">
+                    <i class="bi bi-graph-up"></i>
+                </div>
+                <h4 class="fw-bold mb-2">Riwayat & Grafik</h4>
+                <p class="text-secondary mb-4">Pantau tren risiko dan ekspor laporan Excel siap bagikan.</p>
+                <a href="{{ url_for('history') }}" class="btn btn-success w-100">Lihat Riwayat</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow h-100">
+            <div class="card-body text-center p-4">
+                <div class="icon-wrapper bg-warning-subtle text-warning mb-3">
+                    <i class="bi bi-gear-wide-connected"></i>
+                </div>
+                <h4 class="fw-bold mb-2">Kelola Rules (Admin)</h4>
+                <p class="text-secondary mb-4">Perbarui knowledge base untuk penyusunan rekomendasi adaptif.</p>
+                <a href="{{ url_for('admin_rules') }}" class="btn btn-warning w-100 text-white">Kelola Rules</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if global_alerts %}
+<section class="mt-5">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4 p-md-5">
+            <p class="text-uppercase text-primary small fw-semibold mb-2">Saran Pakar Internasional</p>
+            <h3 class="fw-bold mb-4">Ancaman nyata yang perlu diwaspadai</h3>
+            <div class="row g-4">
+                {% for alert in global_alerts %}
+                <div class="col-md-4">
+                    <div class="p-3 h-100 border rounded-4 bg-light-subtle">
+                        <p class="small text-muted mb-1">{{ alert.source }}</p>
+                        <h5 class="fw-bold">{{ alert.title }}</h5>
+                        <p class="text-secondary small mb-0">{{ alert.action }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    var bar = document.querySelector("[data-progress-bar]");
+    if (bar) {
+        var val = parseFloat(bar.getAttribute("data-progress")) || 0;
+        bar.style.width = val + "%";
+    }
+});
+</script>
+{% endblock %}

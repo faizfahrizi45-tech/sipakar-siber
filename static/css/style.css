@@ -1,0 +1,274 @@
+/* ====== STYLE CSS SISTEM PAKAR RISIKO SIBER ====== */
+
+body {
+    background-color: #f7f7f7;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Card shadow */
+.card {
+    border-radius: 10px;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+}
+
+/* Risk background colors */
+.risk-high {
+    background-color: #ffcccc !important;
+}
+
+.risk-med {
+    background-color: #fff3cd !important;
+}
+
+.risk-low {
+    background-color: #d4edda !important;
+}
+
+/* Table style */
+table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Navbar (jika kamu mau pakai nanti) */
+.navbar-custom {
+    background-color: #003366;
+}
+
+.navbar-custom .nav-link, 
+.navbar-custom .navbar-brand {
+    color: white !important;
+}
+
+.navbar.bg-gradient {
+    background: linear-gradient(120deg, #040b20 0%, #0a1f4a 55%, #0d6efd 100%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.nav-links .nav-link {
+    transition: opacity 0.2s ease;
+}
+
+.nav-link-top {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.nav-link-top:hover,
+.nav-link-top:focus,
+.nav-link-top.active {
+    color: #ffffff !important;
+    opacity: 1;
+}
+
+.brand-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffd166 !important;
+}
+
+.brand-title .brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 18px;
+}
+
+.brand-title .brand-text {
+    color: #fefefe;
+    font-size: 1rem;
+    letter-spacing: 0.3px;
+}
+
+.auth-wrapper {
+    min-height: 70vh;
+}
+
+.auth-card {
+    border-radius: 16px;
+    background: #ffffff;
+}
+
+.auth-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: rgba(0, 74, 173, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #004aad;
+    font-size: 32px;
+}
+
+.material-symbols-rounded {
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 48;
+}
+
+.input-group-text {
+    border-radius: 8px 0 0 8px !important;
+}
+
+.hero {
+    background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+}
+
+.hero-insight {
+    background: linear-gradient(135deg, #041937 0%, #063970 60%, #0d6efd 100%);
+    color: #f8fbff;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 32, 96, 0.3);
+}
+
+.hero-insight h2,
+.hero-insight p,
+.hero-insight .text-secondary {
+    color: #fefefe !important;
+}
+
+.hero-insight p {
+    opacity: 0.9;
+}
+
+.hero-insight .progress {
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+}
+
+.hero-insight .progress-bar {
+    border-radius: 999px;
+}
+
+.icon-wrapper {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+/* Form styling */
+input, select, textarea {
+    border-radius: 6px !important;
+}
+
+.glass-card {
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(13, 110, 253, 0.08);
+    backdrop-filter: blur(6px);
+}
+
+.result-tip {
+    border-radius: 20px;
+}
+
+.stat-card {
+    border-radius: 18px;
+    padding: 24px;
+    background: linear-gradient(120deg, #f8fbff 0%, #eef3ff 100%);
+}
+
+.table-modern thead {
+    background-color: #f5f7fb;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+}
+
+.table-modern th,
+.table-modern td {
+    border: none;
+    padding: 16px;
+}
+
+.table-modern tbody tr + tr {
+    border-top: 1px solid #f0f0f0;
+}
+
+.risk-badge-high {
+    background: rgba(220, 53, 69, 0.15);
+    color: #b42318;
+}
+
+.risk-badge-med {
+    background: rgba(253, 126, 20, 0.15);
+    color: #b54708;
+}
+
+.risk-badge-low {
+    background: rgba(25, 135, 84, 0.15);
+    color: #0f5132;
+}
+
+.btn-icon {
+    border: none;
+    background: transparent;
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.btn-icon:hover {
+    background: rgba(220, 53, 69, 0.1);
+}
+
+.back-home-btn {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #0d6efd;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 999px;
+    box-shadow: 0 12px 30px rgba(13, 110, 253, 0.25);
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    z-index: 1080;
+}
+
+.back-home-btn:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(13, 110, 253, 0.35);
+}
+
+/* Center heading */
+h1, h2, h3, h4 {
+    font-weight: bold;
+}
+
+/* Footer (jika digunakan) */
+.footer {
+    margin-top: 40px;
+    padding: 15px;
+    text-align: center;
+    color: gray;
+}
+
+/* Graph cards */
+canvas {
+    padding: 10px;
+}
